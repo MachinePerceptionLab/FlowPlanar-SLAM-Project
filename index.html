@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="FlowPlanar-SLAM (AAAI 2027).">
+  <meta name="keywords" content="FlowPlanar-SLAM, RGB SLAM, Gaussian Splatting">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowPlanar-SLAM</title>
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://pengchongh.github.io/">
+        <span class="icon">
+          <i class="fas fa-home"></i>
+        </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://machineperceptionlab.github.io/FlowPlanar-SLAM-Project/">
+            FlowPlanar-SLAM (AAAI 2027)
+          </a>
+          <a class="navbar-item" href="https://machineperceptionlab.github.io/SGAD-SLAM-Project/">
+            SGAD-SLAM (CVPR 2026)
+          </a>
+          <a class="navbar-item" href="https://machineperceptionlab.github.io/VTGaussian-SLAM-Project/">
+            VTGaussian-SLAM (ICML 2025)
+          </a>
+          <a class="navbar-item" href="https://machineperceptionlab.github.io/Attentive_DF_Prior/">
+            Attentive DFPrior (NeurIPS 2023)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <!-- TODO: full paper title -->
+          <h1 class="title is-2 publication-title">FlowPlanar-SLAM: [Full Paper Title]</h1>
+          <div class="column is-full_width">
+            <h2 class="title is-4">AAAI 2027</h2>
+          </div>
+          <!-- TODO: confirm the author list -->
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://pengchongh.github.io/">Pengchong Hu</a><sup></sup>
+            </span>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span class="author-block">
+              <a href="https://h312h.github.io/">Zhizhong Han</a><sup></sup>
+            </span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup></sup>Machine Perception Lab, Wayne State University, Detroit, USA</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. TODO: replace # with the paper link -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/MachinePerceptionLab/FlowPlanar-SLAM"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3" style="margin-top: -30px">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            [TODO: paste the abstract here.]
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3" style="margin-top: -20px">Method</h2>
+
+        <!-- Use a web-size copy here (about 2400 px wide, JPG). Keep the full-resolution
+             original in the repo, but do not reference it from the page: very large images
+             can crash Safari on iPhone. -->
+        <img src="./images/Overview_web.jpg" class="center" alt="Overview of FlowPlanar-SLAM">
+        <div class="content has-text-justified">
+          <p style="margin-top: 30px">
+            <b>Overview of our method.</b> [TODO: figure caption.]
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3" style="margin-top: -20px">Demo Video</h2>
+
+        <!-- Long videos (minutes): upload to YouTube and embed it instead:
+        <div class="publication-video">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID?rel=0&amp;showinfo=0"
+                  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        -->
+
+        <!-- Short clips: class="lazy-video" plays only while the video is on screen, and
+             preload="none" downloads nothing before that. Encode before uploading:
+             ffmpeg -i in.mp4 -vf "scale=960:-2,format=yuv420p" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart out.mp4
+        <video class="lazy-video" width="800" muted loop playsinline controls preload="none"
+               poster="./images/demo_poster.jpg">
+          <source src="./videos/demo.mp4" type="video/mp4">
+        </video>
+        -->
+        <img src="./images/demo_poster.jpg" width="800" alt="Demo video placeholder">
+
+        <div class="content has-text-justified">
+          <p align="center" style="margin-top: 10px">
+            [TODO: one-sentence description of the video.]
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3" style="margin-top: -30px">Visual Comparisons</h2>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <div id="example1" class="bal-container-small">
+            <div class="bal-after">
+              <img src="images/comparisons/ours_1.jpg">
+              <div class="bal-afterPosition afterLabel">
+                Ours
+              </div>
+            </div>
+            <div class="bal-before">
+              <div class="bal-before-inset">
+                <img src="images/comparisons/baseline_1.jpg">
+                <div class="bal-beforePosition beforeLabel">
+                  [Baseline]
+                </div>
+              </div>
+            </div>
+            <div class="bal-handle">
+              <span class=" handle-left-arrow"></span>
+              <span class="handle-right-arrow"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="content">
+          <div id="example2" class="bal-container-small">
+            <div class="bal-after">
+              <img src="images/comparisons/ours_2.jpg">
+              <div class="bal-afterPosition afterLabel">
+                Ours
+              </div>
+            </div>
+            <div class="bal-before">
+              <div class="bal-before-inset">
+                <img src="images/comparisons/baseline_2.jpg">
+                <div class="bal-beforePosition beforeLabel">
+                  [Baseline]
+                </div>
+              </div>
+            </div>
+            <div class="bal-handle">
+              <span class=" handle-left-arrow"></span>
+              <span class="handle-right-arrow"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="Acknowledgement">
+  <div class="container is-max-desktop content">
+    <h2 class="title">Acknowledgement</h2>
+    <div class="content has-text-justified">
+      <p style="margin-top: 30px">
+        [TODO: funding acknowledgement.]
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@InProceedings{Hu2027flowplanarslam,
+    title     = {FlowPlanar-SLAM: [Full Paper Title]},
+    author    = {Hu, Pengchong and Han, Zhizhong},
+    booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+    year      = {2027}
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This webpage template is borrowed from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="static/js/script.js"></script>
+<script>
+window.addEventListener('load', function() {
+  new BeforeAfter({ id: '#example1' });
+  new BeforeAfter({ id: '#example2' });
+});
+</script>
+
+<script>
+/* Play videos with class "lazy-video" only while they are on screen. */
+document.addEventListener('DOMContentLoaded', function () {
+  var vids = document.querySelectorAll('video.lazy-video');
+  if (!('IntersectionObserver' in window)) {
+    vids.forEach(function (v) { v.play().catch(function () {}); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.play().catch(function () {}); } else { e.target.pause(); }
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+});
+</script>
+
+</body>
+</html>
