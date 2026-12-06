@@ -2,6 +2,7 @@ class BeforeAfter {
     constructor(enteryObject) {
 
         const beforeAfterContainer = document.querySelector(enteryObject.id);
+        if (!beforeAfterContainer) return;
         const before = beforeAfterContainer.querySelector('.bal-before');
         const beforeText = beforeAfterContainer.querySelector('.bal-beforePosition');
         const afterText = beforeAfterContainer.querySelector('.bal-afterPosition');
@@ -9,28 +10,31 @@ class BeforeAfter {
         var widthChange = 0;
 
         beforeAfterContainer.querySelector('.bal-before-inset').setAttribute("style", "width: " + beforeAfterContainer.offsetWidth + "px;")
-        window.addEventListener("resize", function () {
+        window.addEventListener('resize', function () {
             beforeAfterContainer.querySelector('.bal-before-inset').setAttribute("style", "width: " + beforeAfterContainer.offsetWidth + "px;")
         });
         before.setAttribute('style', "width: 50%;");
         handle.setAttribute('style', "left: 50%;");
 
-        //touch screen event listener (registered once)
-        beforeAfterContainer.addEventListener("touchmove", (e2) => {
-            let containerWidth = beforeAfterContainer.offsetWidth;
-            let currentPoint = e2.changedTouches[0].clientX;
+        //touch screen event listener
+        beforeAfterContainer.addEventListener("touchstart", (e) => {
 
-            let startOfDiv = beforeAfterContainer.getBoundingClientRect().left;
+            beforeAfterContainer.addEventListener("touchmove", (e2) => {
+                let containerWidth = beforeAfterContainer.offsetWidth;
+                let currentPoint = e2.changedTouches[0].clientX;
 
-            let modifiedCurrentPoint = currentPoint - startOfDiv;
+                let startOfDiv = beforeAfterContainer.offsetLeft;
 
-            if (modifiedCurrentPoint > 10 && modifiedCurrentPoint < beforeAfterContainer.offsetWidth - 10) {
-                let newWidth = modifiedCurrentPoint * 100 / containerWidth;
+                let modifiedCurrentPoint = currentPoint - startOfDiv;
 
-                before.setAttribute('style', "width:" + newWidth + "%;");
-                afterText.setAttribute('style', "z-index: 1;");
-                handle.setAttribute('style', "left:" + newWidth + "%;");
-            }
+                if (modifiedCurrentPoint > 10 && modifiedCurrentPoint < beforeAfterContainer.offsetWidth - 10) {
+                    let newWidth = modifiedCurrentPoint * 100 / containerWidth;
+
+                    before.setAttribute('style', "width:" + newWidth + "%;");
+                    afterText.setAttribute('style', "z-index: 1;");
+                    handle.setAttribute('style', "left:" + newWidth + "%;");
+                }
+            });
         });
 
         //mouse move event listener
