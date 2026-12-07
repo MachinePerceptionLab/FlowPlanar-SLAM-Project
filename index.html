@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussian Representations.">
+        content="FlowPlanar-SLAM: RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussian Representations.">
   <meta name="keywords" content="FlowPlanar-SLAM, RGB SLAM, Gaussian Splatting, Planar Gaussians, Deep Flow Prior">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FlowPlanar-SLAM</title>
+  <title>FlowPlanar-SLAM: RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussian Representations</title>
 
   <script id="MathJax-script" async
           src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
@@ -24,7 +24,6 @@
   <script defer src="./static/js/fontawesome.all.min.js"></script>
 
   <style>
-    .bal-container-small.ratio-16-9 { height: auto; aspect-ratio: 16 / 9; }
     .bal-container-small.ratio-4-3 { height: auto; aspect-ratio: 4 / 3; }
     .comparison-title { font-weight: 600; margin: 0.6rem 0 0.2rem 0.4rem; }
   </style>
@@ -34,13 +33,13 @@
 
 <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="navbar-brand">
-    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navMenu">
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
     </a>
   </div>
-  <div class="navbar-menu">
+  <div class="navbar-menu" id="navMenu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
       <a class="navbar-item" href="https://pengchongh.github.io/">
       <span class="icon">
@@ -78,7 +77,7 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-2 publication-title">RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussian Representations</h1>
+          <h1 class="title is-2 publication-title">FlowPlanar-SLAM: RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussian Representations</h1>
           <div class="column is-full_width">
             <h2 class="title is-4">AAAI 2027</h2>
           </div>
@@ -96,9 +95,9 @@
 
           <div class="column has-text-centered">
             <div class="publication-links">
-              <!-- Paper Link. Add the link once the paper is online.
+              <!-- Paper Link. TODO: add the paper link. -->
               <span class="link-block">
-                <a href=""
+                <a href="#"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -106,7 +105,7 @@
                   <span>Paper</span>
                 </a>
               </span>
-              -->
+
 
               <!-- Code Link. -->
               <span class="link-block">
@@ -165,11 +164,11 @@
             <b>Overview of our method.</b>
             <b>Tracking:</b> two threads run in parallel.
             The key frame thread selects key frames from the input RGB sequence and builds a key frame graph, where a deep flow prior \(F\) refines the correspondences between connected key frames.
-            Local and global bundle adjustment (BA) then jointly optimize the camera poses \(S_k\) and depth maps \(D_k\) of the key frames.
-            The regular frame thread connects batches of up to 8 regular frames to their enclosing key frames in a regular frame graph and estimates their poses \(S_i\) and depth maps \(D_i\) with the same BA objective, while the key frames stay fixed.
-            <b>Mapping:</b> each mapping frame \(V_i\) gets its own per-pixel planar Gaussians \(G_i\), one 2D Gaussian per pixel placed at the estimated depth.
-            Each Gaussian can move along its pixel ray through a learnable offset \(\beta_i\), and \(G_i\) is learned by splatting it onto \(V_i\) and its neighboring frames \(V_{i-1}\) and \(V_{i-2}\).
-            Since the Gaussians of different frames are independent, the mapping frames are optimized in parallel threads (up to 8).
+            Local and global bundle adjustment (BA) then jointly optimize the camera poses \(\boldsymbol{S}_k\) and depth maps \(\boldsymbol{D}_k\) of the key frames.
+            The regular frame thread connects batches of up to 8 regular frames to their enclosing key frames in a regular frame graph and estimates their poses \(\boldsymbol{S}_i\) and depth maps \(\boldsymbol{D}_i\) with the same BA objective, while the key frames stay fixed.
+            <b>Mapping:</b> each mapping frame \(\boldsymbol{V}_i\) gets its own per-pixel planar Gaussians \(\boldsymbol{G}_i\), one planar Gaussian per pixel placed at the estimated depth.
+            Each Gaussian can move along its pixel ray through a learnable offset \(\boldsymbol{\beta}_i\), and \(\boldsymbol{G}_i\) is learned by splatting it onto \(\boldsymbol{V}_i\) and its neighboring frames \(\boldsymbol{V}_{i-1}\) and \(\boldsymbol{V}_{i-2}\).
+            Since the Gaussians of different frames are independent, the mapping frames are optimized in parallel on up to 8 GPUs.
           </p>
         </div>
 
@@ -188,6 +187,46 @@
   </div>
   <div class="content has-text-centered">
     <p>Drag the slider to compare the rendered images.</p>
+  </div>
+  <div class="columns is-centered">
+    <div class="column">
+      <p class="comparison-title">Replica (room0)</p>
+      <div id="example1" class="bal-container-small ratio-4-3">
+        <div class="bal-after">
+          <img src="images/comparisons/replica_room0_ours.png">
+          <div class="bal-afterPosition afterLabel">Ours</div>
+        </div>
+        <div class="bal-before">
+          <div class="bal-before-inset">
+            <img src="images/comparisons/replica_room0_monogs.png">
+            <div class="bal-beforePosition beforeLabel">MonoGS</div>
+          </div>
+        </div>
+        <div class="bal-handle">
+          <span class=" handle-left-arrow"></span>
+          <span class="handle-right-arrow"></span>
+        </div>
+      </div>
+    </div>
+    <div class="column">
+      <p class="comparison-title">TUM-RGBD (fr1/desk)</p>
+      <div id="example2" class="bal-container-small ratio-4-3">
+        <div class="bal-after">
+          <img src="images/comparisons/tum_fr1_ours.png">
+          <div class="bal-afterPosition afterLabel">Ours</div>
+        </div>
+        <div class="bal-before">
+          <div class="bal-before-inset">
+            <img src="images/comparisons/tum_fr1_splatslam.png">
+            <div class="bal-beforePosition beforeLabel">Splat-SLAM</div>
+          </div>
+        </div>
+        <div class="bal-handle">
+          <span class=" handle-left-arrow"></span>
+          <span class="handle-right-arrow"></span>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="columns is-centered">
     <div class="column">
@@ -228,48 +267,6 @@
         </div>
       </div>
     </div>
-  </div>
-  <div class="columns is-centered">
-    <div class="column is-half">
-      <p class="comparison-title">Replica (office4)</p>
-      <div id="example1" class="bal-container-small ratio-16-9">
-        <div class="bal-after">
-          <img src="images/comparisons/replica_office4_ours.png">
-          <div class="bal-afterPosition afterLabel">Ours</div>
-        </div>
-        <div class="bal-before">
-          <div class="bal-before-inset">
-            <img src="images/comparisons/replica_office4_monogs.png">
-            <div class="bal-beforePosition beforeLabel">MonoGS</div>
-          </div>
-        </div>
-        <div class="bal-handle">
-          <span class=" handle-left-arrow"></span>
-          <span class="handle-right-arrow"></span>
-        </div>
-      </div>
-    </div>
-    <!-- TUM-RGBD vs. Splat-SLAM: to be added
-    <div class="column">
-      <p class="comparison-title">TUM-RGBD (fr1/desk)</p>
-      <div id="example2" class="bal-container-small ratio-4-3">
-        <div class="bal-after">
-          <img src="images/comparisons/tum_fr1_ours.png">
-          <div class="bal-afterPosition afterLabel">Ours</div>
-        </div>
-        <div class="bal-before">
-          <div class="bal-before-inset">
-            <img src="images/comparisons/tum_fr1_splatslam.png">
-            <div class="bal-beforePosition beforeLabel">Splat-SLAM</div>
-          </div>
-        </div>
-        <div class="bal-handle">
-          <span class=" handle-left-arrow"></span>
-          <span class="handle-right-arrow"></span>
-        </div>
-      </div>
-    </div>
-    -->
   </div>
 </div>
 </section>
@@ -316,6 +313,18 @@
 
 <script src="static/js/script.js"></script>
 <script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Mobile navbar: toggle the menu with the burger button
+  document.querySelectorAll('.navbar-burger').forEach(function(burger) {
+    burger.addEventListener('click', function() {
+      var menu = document.getElementById(burger.dataset.target);
+      burger.classList.toggle('is-active');
+      menu.classList.toggle('is-active');
+      burger.setAttribute('aria-expanded', burger.classList.contains('is-active'));
+    });
+  });
+});
+
 window.addEventListener('load', function() {
   new BeforeAfter({ id: '#example1' });
   new BeforeAfter({ id: '#example2' });
